@@ -1,6 +1,6 @@
 # LedgerPay
 
-A production-grade FinTech backend for digital wallet transactions. Instead of storing fragile balance columns prone to race conditions, LedgerPay calculates balances dynamically using a true **Double-Entry Accounting Ledger** — the same model used by real financial platforms.
+A production-grade FinTech backend for digital wallet transactions. Instead of storing fragile balance columns prone to race conditions, LedgerPay calculates balances dynamically using a true **Double-Entry Accounting Ledger** - the same model used by real financial platforms.
 
 ---
 
