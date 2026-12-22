@@ -10,3 +10,11 @@ def get_connection():
 def setup_database():
     with get_connection() as conn:
         conn.execute("CREATE EXTENSION IF NOT EXISTS vector") 
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS chunks (
+            id SERIAL PRIMARY KEY,
+            source TEXT,
+            content TEXT,
+            embedding vector(768),
+            search tsvector GENERATED ALWAYS AS (to_tsvector('english, content)) STORED)
+            """)
