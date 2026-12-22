@@ -25,7 +25,7 @@ def ingest():
     setup_database()
     with get_connection as conn:
         conn.execute("DELETE FROM chunks")
-        for file in Path("docs").glob("*md"):
+        for file in Path("docs").glob("*.md"):
             for chunk in split_by_heading(file.read_text()):
                 vector = embed(f"title: {file.stem} |  text: {chunk}")
                 conn.execute(
@@ -33,3 +33,6 @@ def ingest():
                     (file.name, chunk, str(vector)),
                 )
                 print("Saved:", file.name, "_", chunk.splitlines()[0])
+
+if __name__ == "__main__":
+    ingest()
