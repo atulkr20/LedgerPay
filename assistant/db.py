@@ -1,8 +1,10 @@
+from pathlib import Path
 import os
 import psycopg
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent / ".env")
+load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=False)
 
 def get_connection():
     return psycopg.connect(os.getenv("RAG_DB_URL"))

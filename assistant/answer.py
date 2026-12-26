@@ -3,7 +3,7 @@ from search import search
 
 client = genai.Client()
 
-def answer_question(question):
+def answer_question(question, transaction=None):
     chunks = search(question)
 
     context = ""
@@ -11,6 +11,10 @@ def answer_question(question):
     for source, content in chunks:
         context += content + "\n\n"
         sources.append(source)
+
+    if transaction:
+        kind, status, amount, created_at, direction = transaction
+        context = context + f"User's transaction: type {kind}, status {status}, amount {amount}, {direction}, time {created_at} UTC"
 
 
     prompt = f"""You are a support assistant for LedgerPay.
