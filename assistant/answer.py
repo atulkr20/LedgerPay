@@ -13,11 +13,14 @@ def answer_question(question):
         sources.append(source)
 
 
-    prompt = f"""You are a support assistant for LedgerPay. Answer using only the context below.
-    If the answer is not in the context, say "I don't know based on the docs."
-    
-    Context:
-    {context}
+    prompt = f"""You are a support assistant for LedgerPay.
+Use the documentation excerpts to answer the question. If an excerpt answers or
+partially answers the question, give a concise answer grounded in that excerpt.
+Only say "I don't know based on the docs." if none of the excerpts are relevant.
+Do not add facts that are not in the excerpts.
+
+Documentation excerpts:
+{context}
 
 Question: {question}"""
 

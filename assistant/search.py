@@ -25,7 +25,7 @@ def search(question):
     with get_connection() as conn:
         for results in [vector_search(conn, question), keyword_search(conn, question)]:
             for position, row in enumerate(results):
-                scores[row] = scores.get(row, 0) + 1 / (60 + position)
+                scores[row] = scores.get(row, 0) + 1 / (1 + position)
     best = sorted(scores, key=scores.get, reverse=True)
     return best[:3]
 
