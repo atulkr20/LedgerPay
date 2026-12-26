@@ -16,5 +16,5 @@ def setup_database():
             source TEXT,
             content TEXT,
             embedding vector(768),
-            search tsvector GENERATED ALWAYS AS (to_tsvector('english, content)) STORED)
+            search tsvector GENERATED ALWAYS AS (to_tsvector('english', content)) STORED)
             """)

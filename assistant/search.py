@@ -11,7 +11,7 @@ def vector_search(conn, question):
 def keyword_search(conn, question):
     words = " or ".join(question.split())
     return conn.execute(
-        """"
+        """
         SELECT source, content FROM chunks
         WHERE search @@ websearch_to_tsquery('english', %s)
         ORDER BY ts_rank(search, websearch_to_tsquery('english', %s)) DESC

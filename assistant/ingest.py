@@ -3,7 +3,7 @@ from google import genai
 from google.genai import types
 from db import get_connection, setup_database
 
-client = genai.Client()
+client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
 
 def split_by_heading(text):
     chunks = []
@@ -14,7 +14,7 @@ def split_by_heading(text):
 
 def embed(text):
     result = client.models.embed_content(
-        model='gemini-embeddings-2',
+        model='gemini-embedding-2',
         contents = text,
         config= types.EmbedContentConfig(output_dimensionality=768),
 
@@ -23,7 +23,7 @@ def embed(text):
 
 def ingest():
     setup_database()
-    with get_connection as conn:
+    with get_connection() as conn:
         conn.execute("DELETE FROM chunks")
         for file in Path("docs").glob("*.md"):
             for chunk in split_by_heading(file.read_text()):
